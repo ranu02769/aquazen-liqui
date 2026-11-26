@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090D1C" />
+  <meta name="description" content="Aqua Zen: Liquid Sort — A calm, tactile liquid sorting puzzle game with 60fps glass physics, 4 procedural bottle shapes, atmospheric themes, and offline play." />
+  <title>Aqua Zen: Liquid Sort — Calm Liquid Sorting Puzzle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Aqua Zen Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6" />
+            <path d="M10 3v5l-4 8a3 3 0 0 0 2.7 4.3h6.6A3 3 0 0 0 18 16l-4-8V3" />
+            <path d="M7.5 15h9" stroke="#10B981" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">AQUA ZEN</span>
+          <span class="brand-sub">Liquid Sort</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#bottles" class="nav-link">Bottles</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="privacy-policy.html" class="btn btn-secondary">Privacy Policy</a>
+        <a href="#download" class="btn btn-primary">Get on Android</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#bottles" class="nav-link">Bottle Shapes</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+    <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
+    <a href="#download" class="btn btn-primary btn-lg" style="margin-top: 8px;">Get on Android</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+            Android Puzzle Game &bull; v1.0.0
+          </div>
+          <h1 class="hero-title">
+            Pour with <span class="accent-word">calm precision.</span>
+          </h1>
+          <p class="hero-desc">
+            Aqua Zen: Liquid Sort is a handcrafted color-sorting puzzle built for focus and relaxation. Enjoy fluid 60fps pouring physics, generative acoustic chimes, and deterministic levels verified to always have a solution.
+          </p>
+
+          <div class="hero-ctas" id="download">
+            <a href="https://play.google.com/store" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.3A1.5 1.5 0 0 0 3 3.5v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.6L3.7 2.2l-.1.1zm12.8 12.9l-3.2-3.2v-.1l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1 0zM4.7 21.6l9.6-5.5-3.1-3.1-6.5 8.6zm0-19.2l6.5 8.6 3.1-3.1-9.6-5.5z"/>
+              </svg>
+              Google Play (Coming Soon)
+            </a>
+            <a href="privacy-policy.html" class="btn btn-secondary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Privacy Policy
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-value tabular-nums">60 fps</div>
+              <div class="metric-label">Fluid Canvas Physics</div>
+            </div>
+            <div>
+              <div class="metric-value tabular-nums">4 Shapes</div>
+              <div class="metric-label">Unlockable Glassware</div>
+            </div>
+            <div>
+              <div class="metric-value tabular-nums">100%</div>
+              <div class="metric-label">Offline Playable</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Preview Card -->
+        <div class="hero-stage">
+          <div id="stage-screen" class="stage-screen">
+            <div class="stage-topbar">
+              <span>LIVE PREVIEW &bull; TAP A THEME</span>
+              <span class="stage-badge">Interactive</span>
+            </div>
+
+            <div class="hero-canvas-wrap">
+              <canvas id="hero-preview-canvas" aria-label="Animated preview of Aqua Zen liquid bottles"></canvas>
+            </div>
+
+            <div class="stage-controls" role="group" aria-label="Switch preview atmosphere">
+              <button type="button" class="theme-chip active" data-theme="twilight">
+                <span class="theme-dot" style="background:#7DD3FC;"></span>
+                Twilight
+              </button>
+              <button type="button" class="theme-chip" data-theme="rain">
+                <span class="theme-dot" style="background:#5EEAD4;"></span>
+                Rain
+              </button>
+              <button type="button" class="theme-chip" data-theme="zen">
+                <span class="theme-dot" style="background:#FDE68A;"></span>
+                Zen
+              </button>
+              <button type="button" class="theme-chip" data-theme="sunset">
+                <span class="theme-dot" style="background:#FDBA74;"></span>
+                Sunset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Designed for Focus</div>
+          <h2 class="section-title">Every pour feels crisp, fair, and deeply satisfying.</h2>
+          <p class="section-subtitle">
+            Built with a custom HTML5 Canvas physics engine, deterministic puzzle validation, and synthesized water acoustics.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">Always Solvable Levels</h3>
+            <p class="feature-desc">
+              Every generated stage is seeded and verified by our built-in solver so you never hit an impossible dead-end layout.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Dynamic Pouring Physics</h3>
+            <p class="feature-desc">
+              Smooth tilted bottle arcs, real-time slosh waves, parabolic liquid streams, and satisfying wooden cork seals on completion.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+            </div>
+            <h3 class="feature-title">Procedural Zen Audio</h3>
+            <p class="feature-desc">
+              Synthesized glass taps, harmonic water droplets, cork pops, and a calming ambient harmonic drone generated cleanly in real time.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Smart AI Hints &amp; Undo</h3>
+            <p class="feature-desc">
+              Stuck on a tricky mystery stage? Use Undo to step back, add an Extra Empty Tube, or request a solver-calculated Hint move.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h3 class="feature-title">Colorblind Accessibility</h3>
+            <p class="feature-desc">
+              Toggle Colorblind Symbol Mode in Settings to overlay crisp geometric markers on every liquid hue for effortless distinction.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Private &amp; Local First</h3>
+            <p class="feature-desc">
+              No account login, no tracking profiles. Your levels, coins, streaks, and unlocked themes stay safely on your own device.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottle Shapes Gallery -->
+    <section id="bottles" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Zen Shop Collection</div>
+          <h2 class="section-title">Four handcrafted glass silhouettes.</h2>
+          <p class="section-subtitle">
+            Earn coins as you clear levels and claim daily streaks to unlock custom glassware and atmospheric themes.
+          </p>
+        </div>
+
+        <div class="bottles-grid">
+          <article class="bottle-card">
+            <div class="bottle-canvas-box">
+              <canvas class="gallery-bottle-canvas" data-shape="tube" aria-label="Classic Test Tube preview"></canvas>
+            </div>
+            <div>
+              <h3 class="bottle-name">Classic Test Tube</h3>
+              <p class="bottle-desc">Clean cylindrical glass tube with a balanced rounded base.</p>
+            </div>
+            <span class="bottle-tag">Starter Set</span>
+          </article>
+
+          <article class="bottle-card">
+            <div class="bottle-canvas-box">
+              <canvas class="gallery-bottle-canvas" data-shape="flask" aria-label="Alchemy Flask preview"></canvas>
+            </div>
+            <div>
+              <h3 class="bottle-name">Alchemy Flask</h3>
+              <p class="bottle-desc">Narrow precision neck tapering into a wide laboratory base.</p>
+            </div>
+            <span class="bottle-tag tabular-nums">300 Coins</span>
+          </article>
+
+          <article class="bottle-card">
+            <div class="bottle-canvas-box">
+              <canvas class="gallery-bottle-canvas" data-shape="crystal" aria-label="Crystal Vial preview"></canvas>
+            </div>
+            <div>
+              <h3 class="bottle-name">Crystal Vial</h3>
+              <p class="bottle-desc">Faceted angular gemstone vessel with crisp prism shoulders.</p>
+            </div>
+            <span class="bottle-tag tabular-nums">600 Coins</span>
+          </article>
+
+          <article class="bottle-card">
+            <div class="bottle-canvas-box">
+              <canvas class="gallery-bottle-canvas" data-shape="potion" aria-label="Round Potion preview"></canvas>
+            </div>
+            <div>
+              <h3 class="bottle-name">Round Potion</h3>
+              <p class="bottle-desc">Spherical elixir bottle finished with a flared glass collar.</p>
+            </div>
+            <span class="bottle-tag tabular-nums">1000 Coins</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Support &amp; Transparency</div>
+          <h2 class="section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Does Aqua Zen work offline without internet?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Yes. All level generation, solver hints, liquid physics, and synthesized sound effects run 100% locally on your device without requiring an active internet connection.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Does the app collect my personal data?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              No account registration is required. Your game progress, coins, unlocked bottles, and audio settings are stored locally on your device. Read our full <a href="privacy-policy.html" style="color:var(--accent-sky);text-decoration:underline;">Privacy Policy</a> for complete details.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How are mystery levels and colorblind mode supported?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-panel">
+              Starting from Milestone Level 10, hidden mystery layers reveal automatically once the top liquid is poured off. You can enable Colorblind Symbol Mode anytime from Settings to display distinct geometric symbols on every color.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready for Google Play Store?</h2>
+            <p>
+              Review our complete Play Console Privacy Policy, app package documentation, and data transparency commitments.
+            </p>
+          </div>
+          <a href="privacy-policy.html" class="btn btn-primary btn-lg">
+            View Full Privacy Policy
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        &copy; 2026 Aqua Zen Studio &bull; Package ID: <code style="color:var(--text-secondary);">com.aquazen.liquidsort</code>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="#features">Features</a>
+        <a href="#bottles">Bottles</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:support@aquazenstudio.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
